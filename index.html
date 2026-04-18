@@ -11,6 +11,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -55,27 +59,53 @@
             color: #fff;
             text-decoration: none;
             transition: opacity 0.3s;
+            font-weight: 500;
         }
 
         .nav-links a:hover {
             opacity: 0.8;
         }
 
-        /* 主区域 */
-        .hero {
-            padding: 8rem 2rem 4rem;
-            text-align: center;
-            max-width: 1200px;
-            margin: 0 auto;
+        /* 页面区块通用样式 */
+        .section {
+            min-height: 100vh;
+            padding: 6rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .hero h1 {
-            font-size: 3rem;
+        .section-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            opacity: 0.9;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* 首页 */
+        #home {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
             margin-bottom: 1.5rem;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
         }
 
-        .hero p {
+        .hero-content p {
             font-size: 1.25rem;
             opacity: 0.9;
             max-width: 600px;
@@ -83,122 +113,103 @@
             line-height: 1.8;
         }
 
-        /* 上传区域 */
-        .upload-section {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 3rem;
-            max-width: 600px;
-            margin: 0 auto 4rem;
-            border: 2px dashed rgba(255, 255, 255, 0.3);
-            transition: all 0.3s;
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
         }
 
-        .upload-section:hover {
-            border-color: rgba(255, 255, 255, 0.6);
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .upload-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .upload-text {
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .upload-btn {
-            background: #fff;
-            color: #667eea;
-            border: none;
+        .btn {
             padding: 1rem 2.5rem;
             border-radius: 50px;
             font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
+            text-decoration: none;
             transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
         }
 
-        .upload-btn:hover {
+        .btn-primary {
+            background: #fff;
+            color: #667eea;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+        }
+
+        .btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(0,0,0,0.2);
         }
 
-        #fileInput {
-            display: none;
+        /* 关于我们 */
+        #about {
+            background: rgba(255, 255, 255, 0.05);
         }
 
-        /* 预览区 */
-        .preview-area {
-            margin-top: 2rem;
-            display: none;
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
         }
 
-        .preview-image {
-            max-width: 100%;
-            max-height: 300px;
-            border-radius: 10px;
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            opacity: 0.9;
             margin-bottom: 1rem;
         }
 
-        /* 结果区 */
-        .result-section {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 2rem;
-            max-width: 600px;
-            margin: 2rem auto 0;
-            display: none;
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
         }
 
-        .result-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 1rem;
+        .stat-item {
             background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
             margin-bottom: 0.5rem;
         }
 
-        .result-label {
-            font-weight: bold;
-        }
-
-        .result-confidence {
-            background: rgba(76, 175, 80, 0.8);
-            padding: 0.25rem 1rem;
-            border-radius: 20px;
+        .stat-label {
+            opacity: 0.8;
         }
 
         /* 功能特点 */
-        .features {
-            padding: 4rem 2rem;
+        #features {
             background: rgba(0, 0, 0, 0.1);
-        }
-
-        .features h2 {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 3rem;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
         }
 
         .feature-card {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             border-radius: 15px;
-            padding: 2rem;
+            padding: 2.5rem;
             text-align: center;
             transition: transform 0.3s;
         }
@@ -208,13 +219,13 @@
         }
 
         .feature-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
         }
 
         .feature-title {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
         }
 
         .feature-desc {
@@ -223,51 +234,216 @@
             line-height: 1.6;
         }
 
-        /* 页脚 */
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            opacity: 0.7;
+        /* 产品展示 */
+        #products {
+            background: rgba(255, 255, 255, 0.05);
         }
 
-        /* 加载动画 */
-        .loading {
-            display: none;
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
             justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-desc {
+            opacity: 0.8;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .product-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            margin-top: 1rem;
         }
 
-        .loading-dot {
-            width: 10px;
-            height: 10px;
+        /* 联系我们 */
+        #contact {
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-btn {
+            width: 100%;
+            padding: 1rem;
             background: #fff;
-            border-radius: 50%;
-            animation: bounce 1.4s ease-in-out infinite;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .loading-dot:nth-child(1) { animation-delay: -0.32s; }
-        .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+        .form-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
 
-        @keyframes bounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
+        /* 页脚 */
+        .footer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
         }
 
         /* 响应式 */
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
             .nav-links {
                 gap: 1rem;
-                font-size: 0.9rem;
+                font-size: 0.85rem;
             }
             
-            .upload-section {
-                padding: 2rem;
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .about-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
             }
         }
     </style>
@@ -281,162 +457,230 @@
         </div>
         <ul class="nav-links">
             <li><a href="#home">首页</a></li>
-            <li><a href="#features">功能特点</a></li>
             <li><a href="#about">关于我们</a></li>
-            <li><a href="#contact">联系方式</a></li>
+            <li><a href="#features">功能特点</a></li>
+            <li><a href="#products">产品服务</a></li>
+            <li><a href="#contact">联系我们</a></li>
         </ul>
     </nav>
 
-    <!-- 主区域 -->
-    <section class="hero" id="home">
-        <h1>🌿 AI 图像智能识别系统</h1>
-        <p>基于深度学习的智能识别平台，支持多种场景的图像识别，快速、准确、易用</p>
-        
-        <!-- 上传区域 -->
-        <div class="upload-section" id="uploadArea">
-            <div class="upload-icon">📸</div>
-            <div class="upload-text">拖拽图片到此处，或点击上传</div>
-            <input type="file" id="fileInput" accept="image/*">
-            <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
-                选择图片
-            </button>
-            
-            <!-- 预览区 -->
-            <div class="preview-area" id="previewArea">
-                <img id="previewImage" class="preview-image" src="" alt="预览">
-            </div>
-            
-            <!-- 加载动画 -->
-            <div class="loading" id="loading">
-                <div class="loading-dot"></div>
-                <div class="loading-dot"></div>
-                <div class="loading-dot"></div>
+    <!-- 首页 -->
+    <section class="section" id="home">
+        <div class="section-content hero-content">
+            <h1>🌿 AI 图像智能识别系统</h1>
+            <p>基于深度学习的智能识别平台，支持多种场景的图像识别，为农业、医疗、工业等领域提供专业解决方案</p>
+            <div class="cta-buttons">
+                <a href="#products" class="btn btn-primary">开始体验</a>
+                <a href="#about" class="btn btn-secondary">了解更多</a>
             </div>
         </div>
-        
-        <!-- 识别结果 -->
-        <div class="result-section" id="resultSection">
-            <h3 style="margin-bottom: 1rem;">🎯 识别结果</h3>
-            <div id="resultList"></div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section class="section" id="about">
+        <div class="section-content">
+            <h2 class="section-title">关于我们</h2>
+            <p class="section-subtitle">专注于AI图像识别技术研发与应用</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>公司简介</h3>
+                    <p>厚普创新科技（深圳）有限公司致力于人工智能图像识别技术的研发与应用。我们拥有专业的技术团队和丰富的行业经验，为农业、医疗、工业等多个领域提供智能识别解决方案。</p>
+                    <p>我们的核心技术涵盖深度学习、计算机视觉、图像处理等领域，已成功应用于茶叶病害识别、农作物检测等多个项目中。</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">80,000+</div>
+                        <div class="stat-label">训练图片</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">95%+</div>
+                        <div class="stat-label">识别准确率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">识别类别</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">服务客户</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- 功能特点 -->
-    <section class="features" id="features">
-        <h2>✨ 功能特点</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🚀</div>
-                <div class="feature-title">快速识别</div>
-                <div class="feature-desc">毫秒级响应，实时反馈识别结果</div>
+    <section class="section" id="features">
+        <div class="section-content">
+            <h2 class="section-title">功能特点</h2>
+            <p class="section-subtitle">强大的技术能力，卓越的用户体验</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <div class="feature-title">快速识别</div>
+                    <div class="feature-desc">毫秒级响应，实时反馈识别结果，支持批量处理</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-title">高精度</div>
+                    <div class="feature-desc">基于深度学习模型，识别准确率达95%以上，持续优化迭代</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">多端支持</div>
+                    <div class="feature-desc">支持PC、手机、平板等多种设备访问，随时随地使用</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">隐私保护</div>
+                    <div class="feature-desc">图片仅用于识别，不做存储和二次使用，数据安全有保障</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-title">智能学习</div>
+                    <div class="feature-desc">模型持续学习优化，识别能力不断提升</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <div class="feature-title">多场景应用</div>
+                    <div class="feature-desc">支持农业、医疗、工业等多个领域的图像识别需求</div>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎯</div>
-                <div class="feature-title">高精度</div>
-                <div class="feature-desc">基于深度学习模型，识别准确率达95%以上</div>
+        </div>
+    </section>
+
+    <!-- 产品服务 -->
+    <section class="section" id="products">
+        <div class="section-content">
+            <h2 class="section-title">产品服务</h2>
+            <p class="section-subtitle">专业的智能识别解决方案</p>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">🌱</div>
+                    <div class="product-content">
+                        <div class="product-title">农业病害识别</div>
+                        <div class="product-desc">识别农作物病害，提供防治建议，帮助农民及时止损</div>
+                        <a href="#contact" class="product-link">了解详情 →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🍃</div>
+                    <div class="product-content">
+                        <div class="product-title">茶叶病害识别</div>
+                        <div class="product-desc">专业茶叶病害识别系统，支持多种茶叶病害的智能诊断</div>
+                        <a href="#contact" class="product-link">了解详情 →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🏭</div>
+                    <div class="product-content">
+                        <div class="product-title">工业质检</div>
+                        <div class="product-desc">工业产品表面缺陷检测，提高生产效率和质量</div>
+                        <a href="#contact" class="product-link">了解详情 →</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image">🔬</div>
+                    <div class="product-content">
+                        <div class="product-title">定制化方案</div>
+                        <div class="product-desc">根据您的具体需求，提供定制化的图像识别解决方案</div>
+                        <a href="#contact" class="product-link">了解详情 →</a>
+                    </div>
+                </div>
             </div>
-            <div class="feature-card">
-                <div class="feature-icon">📱</div>
-                <div class="feature-title">多端支持</div>
-                <div class="feature-desc">支持PC、手机、平板等多种设备访问</div>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🔒</div>
-                <div class="feature-title">隐私保护</div>
-                <div class="feature-desc">图片仅用于识别，不做存储和二次使用</div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section class="section" id="contact">
+        <div class="section-content">
+            <h2 class="section-title">联系我们</h2>
+            <p class="section-subtitle">期待与您的合作</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>联系方式</h3>
+                    <p>如果您对我们的产品感兴趣，或有任何疑问，欢迎随时联系我们。</p>
+                    
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>深圳市南山区</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>xiulizhang227@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span>13570462904</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🏢</span>
+                        <span>厚普创新科技（深圳）有限公司</span>
+                    </div>
+                </div>
+                
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" placeholder="请输入您的姓名" required>
+                    </div>
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <input type="email" placeholder="请输入您的邮箱" required>
+                    </div>
+                    <div class="form-group">
+                        <label>留言</label>
+                        <textarea placeholder="请输入您的留言内容"></textarea>
+                    </div>
+                    <button type="submit" class="form-btn">提交留言</button>
+                </form>
             </div>
         </div>
     </section>
 
     <!-- 页脚 -->
     <footer class="footer">
-        <p>© 2026 智能识别系统 | 厚普创新科技（深圳）有限公司</p>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>智能识别系统</h4>
+                <ul>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#features">功能特点</a></li>
+                    <li><a href="#products">产品服务</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>产品方案</h4>
+                <ul>
+                    <li><a href="#products">农业病害识别</a></li>
+                    <li><a href="#products">茶叶病害识别</a></li>
+                    <li><a href="#products">工业质检</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系方式</h4>
+                <ul>
+                    <li>深圳市南山区</li>
+                    <li>xiulizhang227@gmail.com</li>
+                    <li>13570462904</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 智能识别系统 | 厚普创新科技（深圳）有限公司</p>
+        </div>
     </footer>
 
     <script>
-        // 文件上传处理
-        const fileInput = document.getElementById('fileInput');
-        const uploadArea = document.getElementById('uploadArea');
-        const previewArea = document.getElementById('previewArea');
-        const previewImage = document.getElementById('previewImage');
-        const loading = document.getElementById('loading');
-        const resultSection = document.getElementById('resultSection');
-        const resultList = document.getElementById('resultList');
-
-        // 点击上传
-        fileInput.addEventListener('change', handleFileSelect);
-
-        // 拖拽上传
-        uploadArea.addEventListener('dragover', (e) => {
+        // 表单提交处理
+        function handleSubmit(e) {
             e.preventDefault();
-            uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.8)';
-        });
-
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-        });
-
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                handleFile(files[0]);
-            }
-        });
-
-        function handleFileSelect(e) {
-            const file = e.target.files[0];
-            if (file) {
-                handleFile(file);
-            }
-        }
-
-        function handleFile(file) {
-            if (!file.type.startsWith('image/')) {
-                alert('请上传图片文件');
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                previewImage.src = e.target.result;
-                previewArea.style.display = 'block';
-                
-                // 模拟识别过程
-                simulateRecognition();
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function simulateRecognition() {
-            // 显示加载
-            loading.style.display = 'flex';
-            resultSection.style.display = 'none';
-
-            // 模拟API调用延迟
-            setTimeout(() => {
-                loading.style.display = 'none';
-                showResults();
-            }, 1500);
-        }
-
-        function showResults() {
-            // 模拟识别结果（实际使用时替换为真实API调用）
-            const mockResults = [
-                { label: '健康状态', confidence: 92 },
-                { label: '轻度病害风险', confidence: 6 },
-                { label: '需要关注', confidence: 2 }
-            ];
-
-            resultList.innerHTML = mockResults.map(result => `
-                <div class="result-item">
-                    <span class="result-label">${result.label}</span>
-                    <span class="result-confidence">${result.confidence}%</span>
-                </div>
-            `).join('');
-
-            resultSection.style.display = 'block';
+            alert('感谢您的留言！我们会尽快与您联系。');
         }
 
         // 平滑滚动
