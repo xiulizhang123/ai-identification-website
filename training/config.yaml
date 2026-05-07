@@ -1,0 +1,34 @@
+# 病虫害识别模型训练配置
+
+model:
+  backbone: efficientnet_b3        # 可选: efficientnet_b0~b7, resnet50, convnext_small
+  pretrained: true
+  num_classes: 38                  # PlantVillage 38类，合并其他数据集后需更新
+  dropout: 0.3
+  image_size: 224
+
+training:
+  epochs: 50
+  batch_size: 64
+  num_workers: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  label_smoothing: 0.1
+  mixup_alpha: 0.2
+  scheduler: cosine               # cosine / step / plateau
+  warmup_epochs: 5
+  early_stopping_patience: 10
+  grad_clip: 1.0
+
+data:
+  root_dir: ./data
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  augmentation: strong            # light / medium / strong
+
+output:
+  save_dir: ./checkpoints
+  export_onnx: true
+  export_torchscript: true
+  log_dir: ./logs
